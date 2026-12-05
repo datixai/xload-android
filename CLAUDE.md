@@ -4,7 +4,7 @@ Context file for Claude on any PC. Read this first. Update "Status", "Next steps
 
 ## What the project is
 Native Android version (Kotlin, Jetpack Compose) of Xload, the free multi-connection download manager.
-Part of the Xload family: Windows (D:/xload, datixai/xload), Mac (D:/xload-mac), Linux (D:/xload-linux), Android (this). Own Datix AI product, free and open source (MIT), public on GitHub.
+Part of the Xload family: Windows (datixai/xload), Mac (datixai/xload-mac), Linux (datixai/xload-linux), Android (this). Own Datix AI product, free and open source (MIT), public on GitHub.
 
 ## Status (2026-12-06)
 - Done: engine (segments, dynamic split, If-Range and ETag checks, Content-Range checks, fsync every 2 s with saved = confirmed bytes, free space check, auto retry), queue, Wi-Fi only, speed limit, foreground service with notification, share and open-with intents, Compose UI with details per connection, credit link to datixai.com.
@@ -13,8 +13,8 @@ Part of the Xload family: Windows (D:/xload, datixai/xload), Mac (D:/xload-mac),
 ## Key decisions
 1. minSdk 29 (Android 10): files go to Downloads/Xload through MediaStore (IS_PENDING while downloading), with no storage permission.
 2. Foreground service type specialUse (dataSync is limited to 6 hours a day on Android 15).
-3. No Android SDK on the owner's PC (slow internet), so builds run on GitHub Actions with Gradle 8.11.1, AGP 8.7.3, Kotlin 2.1.0.
-4. Release APK is signed with the CI debug key, so it installs anywhere. Updates may need an uninstall until a fixed release key is set up (needs the owner's OK; keep the key out of git and out of D:/ClaudeAI).
+3. Builds run on GitHub Actions with Gradle 8.11.1, AGP 8.7.3, Kotlin 2.1.0.
+4. Release APK is signed with the CI debug key, so it installs anywhere. Updates may need an uninstall until a fixed release key is set up (needs the owner's OK; keep the key out of git).
 
 ## Folder structure
 ```
@@ -48,3 +48,4 @@ app/src/main/res/    icons, theme
 
 ## Progress log
 - 2026-12-06: Project created and pushed to GitHub (public). Built by GitHub Actions.
+- 2026-12-06: v1.1.0 released. Privacy pass: removed location, PC and local folder notes from this file; no keys, tokens or user paths in the repo.
